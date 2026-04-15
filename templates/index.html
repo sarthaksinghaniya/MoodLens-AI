@@ -28,30 +28,43 @@
             <!-- Error message display -->
             {% if error %}
             <div class="error">
-                <p>{{ error }}</p>
+                <p><strong>⚠️ Error:</strong> {{ error }}</p>
             </div>
             {% endif %}
 
             <!-- Results section - shown when analysis is complete -->
             {% if sentiment %}
             <div class="results">
-                <h2>Analysis Results</h2>
+                <h2>📊 Analysis Results</h2>
                 
+                <!-- Display analyzed text -->
+                <div class="analyzed-text">
+                    <p><strong>Text Analyzed:</strong></p>
+                    <blockquote>{{ text }}</blockquote>
+                </div>
+                
+                <!-- Sentiment classification -->
                 <div class="result-item">
-                    <label>Sentiment:</label>
+                    <label>Sentiment Classification:</label>
                     <span class="sentiment-badge">{{ sentiment }}</span>
                 </div>
                 
+                <!-- Polarity score -->
                 <div class="result-item">
-                    <label>Polarity:</label>
-                    <span>{{ polarity }}</span>
-                    <p class="hint">(-1: Very Negative, 0: Neutral, +1: Very Positive)</p>
+                    <label>Polarity Score:</label>
+                    <div class="score-display">
+                        <span class="score">{{ polarity }}</span>
+                        <p class="hint">Range: -1 (Very Negative) → 0 (Neutral) → +1 (Very Positive)</p>
+                    </div>
                 </div>
                 
+                <!-- Subjectivity score -->
                 <div class="result-item">
-                    <label>Subjectivity:</label>
-                    <span>{{ subjectivity }}</span>
-                    <p class="hint">(0: Objective, 1: Subjective)</p>
+                    <label>Subjectivity Score:</label>
+                    <div class="score-display">
+                        <span class="score">{{ subjectivity }}</span>
+                        <p class="hint">Range: 0 (Objective/Factual) → 1 (Subjective/Opinionated)</p>
+                    </div>
                 </div>
             </div>
             {% endif %}
