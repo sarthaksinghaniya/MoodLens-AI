@@ -14,117 +14,48 @@
         </header>
 
         <main>
-            <div class="input-section">
+            <!-- Form for submitting text -->
+            <form method="POST" action="/" class="input-section">
                 <textarea 
+                    name="text" 
                     id="textInput" 
                     placeholder="Enter your text here..." 
                     rows="6"
-                ></textarea>
-                <button id="analyzeBtn" class="btn">Analyze Sentiment</button>
-            </div>
+                >{{ text }}</textarea>
+                <button type="submit" class="btn">Analyze Sentiment</button>
+            </form>
 
-            <!-- Results section (hidden by default) -->
-            <div id="results" class="results hidden">
+            <!-- Error message display -->
+            {% if error %}
+            <div class="error">
+                <p>{{ error }}</p>
+            </div>
+            {% endif %}
+
+            <!-- Results section - shown when analysis is complete -->
+            {% if sentiment %}
+            <div class="results">
                 <h2>Analysis Results</h2>
+                
                 <div class="result-item">
                     <label>Sentiment:</label>
-                    <span id="sentimentResult" class="sentiment-badge">-</span>
+                    <span class="sentiment-badge">{{ sentiment }}</span>
                 </div>
+                
                 <div class="result-item">
                     <label>Polarity:</label>
-                    <span id="polarityResult">-</span>
+                    <span>{{ polarity }}</span>
                     <p class="hint">(-1: Very Negative, 0: Neutral, +1: Very Positive)</p>
                 </div>
+                
                 <div class="result-item">
                     <label>Subjectivity:</label>
-                    <span id="subjectivityResult">-</span>
+                    <span>{{ subjectivity }}</span>
                     <p class="hint">(0: Objective, 1: Subjective)</p>
                 </div>
             </div>
-
-            <!-- Error message (hidden by default) -->
-            <div id="errorMessage" class="error hidden"></div>
+            {% endif %}
         </main>
     </div>
-
-    <script>
-        // Get references to DOM elements
-        const textInput = document.getElementById('textInput');
-        const analyzeBtn = document.getElementById('analyzeBtn');
-        const resultsDiv = document.getElementById('results');
-        const errorDiv = document.getElementById('errorMessage');
-
-        // Add event listener to the analyze button
-        analyzeBtn.addEventListener('click', async () => {
-            const text = textInput.value.trim();
-
-            // Validate input
-            if (!text) {
-                showError('Please enter some text to analyze.');
-                return;
-            }
-
-            // Disable button and show loading state
-            analyzeBtn.disabled = true;
-            analyzeBtn.textContent = 'Analyzing...';
-
-            try {
-                // Send POST request to the /analyze endpoint
-                const response = await fetch('/analyze', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ text: text })
-                });
-
-                // Check if request was successful
-                if (!response.ok) {
-                    const errorData = await response.json();
-                    throw new Error(errorData.error || 'An error occurred');
-                }
-
-                // Parse the response
-                const data = await response.json();
-
-                // Display results
-                displayResults(data);
-                hideError();
-            } catch (error) {
-                showError(error.message);
-            } finally {
-                // Re-enable button
-                analyzeBtn.disabled = false;
-                analyzeBtn.textContent = 'Analyze Sentiment';
-            }
-        });
-
-        // Allow Enter key to trigger analysis
-        textInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter' && e.ctrlKey) {
-                analyzeBtn.click();
-            }
-        });
-
-        // Function to display results
-        function displayResults(data) {
-            document.getElementById('sentimentResult').textContent = data.sentiment;
-            document.getElementById('polarityResult').textContent = data.polarity;
-            document.getElementById('subjectivityResult').textContent = data.subjectivity;
-            resultsDiv.classList.remove('hidden');
-        }
-
-        // Function to show error message
-        function showError(message) {
-            errorDiv.textContent = message;
-            errorDiv.classList.remove('hidden');
-            resultsDiv.classList.add('hidden');
-        }
-
-        // Function to hide error message
-        function hideError() {
-            errorDiv.classList.add('hidden');
-        }
-    </script>
 </body>
 </html>

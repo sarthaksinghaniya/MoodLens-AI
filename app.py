@@ -1,57 +1,59 @@
 # sentiment-analysis-app
 # A simple Flask web application for sentiment analysis
 
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request
 from textblob import TextBlob
 
 # Initialize the Flask application
 app = Flask(__name__)
 
 
-# Route for the home page
-@app.route('/')
-def home():
+# Route for the home page - handles both GET and POST requests
+@app.route('/', methods=['GET', 'POST'])
+def index():
     """
-    Render the home page template.
-    This route handles GET requests to the root URL.
+    Handle the home page and form submission.
+    GET: Display empty form
+    POST: Process submitted text and display results or error
     """
-    return render_template('index.html')
-
-
-# Route for sentiment analysis
-@app.route('/analyze', methods=['POST'])
-def analyze():
-    """
-    Analyze the sentiment of provided text.
-    Accepts POST requests with text data and returns sentiment analysis results.
-    """
-    # Get text from the request
-    data = request.get_json()
-    text = data.get('text', '')
+    # Initialize variables to pass to template
+    text = ''
+    error = None
+    sentiment = None
+    polarity = None
+    subjectivity = None
     
-    # Validate input
-    if not text or text.strip() == '':
-        return jsonify({'error': 'Please provide text to analyze'}), 400
+    # Handle POST request (form submission)
+    if request.method == 'POST':
+        # Get text from textarea
+        text = request.form.get('text', '').strip()
+        
+        # Validate input - check if text is empty
+        if not text:
+            error = 'Please enter some text to analyze.'
+        else:
+            # Perform sentiment analysis with TextBlob
+            blob = TextBlob(text)
+            polarity = blob.sentiment.polarity
+            subjectivity = blob.sentiment.subjectivity
+            
+            # Determine sentiment label based on polarity score
+            if polarity > 0.1:
+                sentiment = 'Positive 😊'
+            elif polarity < -0.1:
+                sentiment = 'Negative 😞'
+            else:
+                sentiment = 'Neutral 😐'
     
-    # Perform sentiment analysis using TextBlob
-    blob = TextBlob(text)
-    polarity = blob.sentiment.polarity
-    subjectivity = blob.sentiment.subjectivity
-    
-    # Determine sentiment label based on polarity
-    if polarity > 0.1:
-        sentiment = 'Positive 😊'
-    elif polarity < -0.1:
-        sentiment = 'Negative 😞'
-    else:
-        sentiment = 'Neutral 😐'
-    
-    # Return analysis results
-    return jsonify({
-        'sentiment': sentiment,
-        'polarity': round(polarity, 3),
-        'subjectivity': round(subjectivity, 3)
-    })
+    # Render template with data
+    return render_template(
+        'index.html',
+        text=text,
+        error=error,
+        sentiment=sentiment,
+        polarity=polarity,
+        subjectivity=subjectivity
+    )
 
 
 # Main entry point
