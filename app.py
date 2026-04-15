@@ -58,5 +58,9 @@ def index():
 
 # Main entry point
 if __name__ == '__main__':
-    # Run the Flask development server
-    app.run(debug=True, host='127.0.0.1', port=5000)
+    import os
+    # Detect if running on Render or Railway
+    port = int(os.environ.get('PORT', 5000))
+    host = '0.0.0.0' if os.environ.get('RENDER') or os.environ.get('RAILWAY_ENVIRONMENT') else '127.0.0.1'
+    debug = not (os.environ.get('RENDER') or os.environ.get('RAILWAY_ENVIRONMENT'))
+    app.run(debug=debug, host=host, port=port)
