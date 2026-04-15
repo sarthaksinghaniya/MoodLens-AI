@@ -58,6 +58,36 @@
                             <span class="score-label">Polarity</span>
                             <span class="score score-{{ sentiment_class }}">{{ polarity }}</span>
                             <span class="score-hint">-1 (Neg) &rarr; 0 (Neutral) &rarr; +1 (Pos)</span>
+                            
+                            <!-- Visual Polarity Meter -->
+                            <div class="polarity-meter" data-polarity="{{ polarity }}">
+                                <div class="polarity-meter-track">
+                                    <div class="polarity-meter-fill polarity-{{ sentiment_class }}"></div>
+                                    <div class="polarity-meter-marker"></div>
+                                </div>
+                                <div class="polarity-meter-labels">
+                                    <span class="meter-label negative">-1</span>
+                                    <span class="meter-label neutral">0</span>
+                                    <span class="meter-label positive">+1</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Script for dynamic polarity meter positioning -->
+                            <script>
+                                document.addEventListener('DOMContentLoaded', function() {
+                                    const polarityMeter = document.querySelector('.polarity-meter');
+                                    if (polarityMeter) {
+                                        const polarity = parseFloat(polarityMeter.dataset.polarity);
+                                        const position = (polarity + 1) * 50; // Convert -1 to 1 range to 0 to 100 percentage
+                                        
+                                        const fill = polarityMeter.querySelector('.polarity-meter-fill');
+                                        const marker = polarityMeter.querySelector('.polarity-meter-marker');
+                                        
+                                        if (fill) fill.style.width = position + '%';
+                                        if (marker) marker.style.left = position + '%';
+                                    }
+                                });
+                            </script>
                         </div>
                         <div class="score-block">
                             <span class="score-label">Subjectivity</span>
