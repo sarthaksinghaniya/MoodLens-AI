@@ -409,6 +409,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ---
 
 <div align="center">
-  <p>Made with ❤️ by the MoodLens AI Team</p>
+  <p>Made with ❤️ by Sarthak</p>
   <p>Transforming text into emotional intelligence</p>
 </div>
