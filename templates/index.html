@@ -53,7 +53,10 @@
                     </div>
                 </div>
                 
-                <button type="submit" class="btn" id="submitBtn">🚀 Analyze Sentiment</button>
+                <div class="button-container">
+                    <button type="submit" class="btn" id="submitBtn">🚀 Analyze Sentiment</button>
+                    <button type="button" class="btn-clear" id="clearBtn">🔄 Clear</button>
+                </div>
             </form>
 
             <!-- Empty-state message (shown when no analysis has been performed yet) -->
@@ -182,12 +185,17 @@
         </main>
     </div>
     
-    <!-- JavaScript for example chips functionality -->
+    <!-- JavaScript for example chips and clear functionality -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            // Get all chip buttons
+            // Get DOM elements
             const chips = document.querySelectorAll('.chip');
             const textInput = document.getElementById('textInput');
+            const clearBtn = document.getElementById('clearBtn');
+            const resultSection = document.querySelector('.result-card');
+            const errorSection = document.querySelector('.error');
+            const emptyState = document.querySelector('.empty-state');
+            const historySection = document.querySelector('.history-section');
             
             // Add click event listener to each chip
             chips.forEach(chip => {
@@ -207,6 +215,36 @@
                         textInput.style.backgroundColor = '';
                     }, 300);
                 });
+            });
+            
+            // Add click event listener to clear button
+            clearBtn.addEventListener('click', function() {
+                // Clear textarea
+                textInput.value = '';
+                
+                // Hide result section if exists
+                if (resultSection) {
+                    resultSection.style.display = 'none';
+                }
+                
+                // Hide error section if exists
+                if (errorSection) {
+                    errorSection.style.display = 'none';
+                }
+                
+                // Show empty state if it exists
+                if (emptyState) {
+                    emptyState.style.display = 'block';
+                }
+                
+                // Add visual feedback
+                textInput.style.backgroundColor = '#e8f5e9';
+                setTimeout(() => {
+                    textInput.style.backgroundColor = '';
+                }, 300);
+                
+                // Focus on textarea for better UX
+                textInput.focus();
             });
         });
     </script>
