@@ -9,8 +9,8 @@
 <body>
     <div class="container">
         <header>
-            <h1>Sentiment Analysis App</h1>
-            <p class="subtitle">Analyze the sentiment of your text</p>
+            <h1>📊 Sentiment Analysis</h1>
+            <p class="subtitle">Analyze the sentiment of your text instantly</p>
         </header>
 
         <main>
@@ -34,7 +34,8 @@
 
             <!-- Results section - shown when analysis is complete -->
             {% if sentiment %}
-            <div class="results">
+            {% set sentiment_class = 'positive' if 'Positive' in sentiment else 'negative' if 'Negative' in sentiment else 'neutral' %}
+            <div class="results results-{{ sentiment_class }}">
                 <h2>📊 Analysis Results</h2>
                 
                 <!-- Display analyzed text -->
@@ -46,14 +47,14 @@
                 <!-- Sentiment classification -->
                 <div class="result-item">
                     <label>Sentiment Classification:</label>
-                    <span class="sentiment-badge">{{ sentiment }}</span>
+                    <span class="sentiment-badge sentiment-{{ sentiment_class }}">{{ sentiment }}</span>
                 </div>
                 
                 <!-- Polarity score -->
                 <div class="result-item">
                     <label>Polarity Score:</label>
                     <div class="score-display">
-                        <span class="score">{{ polarity }}</span>
+                        <span class="score score-{{ sentiment_class }}">{{ polarity }}</span>
                         <p class="hint">Range: -1 (Very Negative) → 0 (Neutral) → +1 (Very Positive)</p>
                     </div>
                 </div>
