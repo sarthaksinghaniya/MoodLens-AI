@@ -322,9 +322,10 @@ textarea::placeholder {
     box-shadow: 0 6px 20px rgba(244, 67, 54, 0.35);
 }
 
+/* Neutral badge: gray/blue-gray gradient */
 .sentiment-neutral {
-    background: linear-gradient(135deg, #2196f3 0%, #0b7dda 100%);
-    box-shadow: 0 6px 20px rgba(33, 150, 243, 0.35);
+    background: linear-gradient(135deg, #b0b7c3 0%, #6c7a89 100%);
+    box-shadow: 0 6px 20px rgba(108, 122, 137, 0.35);
 }
 
 /* Score display with sentiment colors */
@@ -339,8 +340,8 @@ textarea::placeholder {
 }
 
 .score-neutral {
-    background: linear-gradient(135deg, #2196f3 0%, #0b7dda 100%) !important;
-    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3) !important;
+    background: linear-gradient(135deg, #b0b7c3 0%, #6c7a89 100%) !important;
+    box-shadow: 0 4px 12px rgba(108, 122, 137, 0.3) !important;
 }
 
 /* Results section with sentiment-specific styling */
@@ -355,8 +356,8 @@ textarea::placeholder {
 }
 
 .results-neutral {
-    background: linear-gradient(135deg, #f3f9ff 0%, #e3f2fd 100%);
-    border-color: #2196f3;
+    background: linear-gradient(135deg, #f5f6fa 0%, #e3e6ea 100%);
+    border-color: #b0b7c3;
 }
 
 /* ========== Utility Classes ========== */
