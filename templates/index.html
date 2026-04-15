@@ -43,36 +43,27 @@
             <!-- Results section - shown when analysis is complete -->
             {% if sentiment %}
             {% set sentiment_class = 'positive' if 'Positive' in sentiment else 'negative' if 'Negative' in sentiment else 'neutral' %}
-            <div class="results results-{{ sentiment_class }}">
-                <h2>📊 Analysis Results</h2>
-                
-                <!-- Display analyzed text -->
-                <div class="analyzed-text">
-                    <p><strong>Text Analyzed:</strong></p>
-                    <blockquote>{{ text }}</blockquote>
-                </div>
-                
-                <!-- Sentiment classification -->
-                <div class="result-item">
-                    <label>Sentiment Classification:</label>
+            <div class="result-card results results-{{ sentiment_class }}">
+                <div class="result-card-header">
                     <span class="sentiment-badge sentiment-{{ sentiment_class }}">{{ sentiment }}</span>
+                    <span class="sentiment-label-title">Sentiment</span>
                 </div>
-                
-                <!-- Polarity score -->
-                <div class="result-item">
-                    <label>Polarity Score:</label>
-                    <div class="score-display">
-                        <span class="score score-{{ sentiment_class }}">{{ polarity }}</span>
-                        <p class="hint">Range: -1 (Very Negative) → 0 (Neutral) → +1 (Very Positive)</p>
+                <div class="result-card-body">
+                    <div class="result-section analyzed-text">
+                        <span class="section-title">Text Analyzed</span>
+                        <blockquote>{{ text }}</blockquote>
                     </div>
-                </div>
-                
-                <!-- Subjectivity score -->
-                <div class="result-item">
-                    <label>Subjectivity Score:</label>
-                    <div class="score-display">
-                        <span class="score">{{ subjectivity }}</span>
-                        <p class="hint">Range: 0 (Objective/Factual) → 1 (Subjective/Opinionated)</p>
+                    <div class="result-section result-scores">
+                        <div class="score-block">
+                            <span class="score-label">Polarity</span>
+                            <span class="score score-{{ sentiment_class }}">{{ polarity }}</span>
+                            <span class="score-hint">-1 (Neg) &rarr; 0 (Neutral) &rarr; +1 (Pos)</span>
+                        </div>
+                        <div class="score-block">
+                            <span class="score-label">Subjectivity</span>
+                            <span class="score">{{ subjectivity }}</span>
+                            <span class="score-hint">0 (Objective) &rarr; 1 (Subjective)</span>
+                        </div>
                     </div>
                 </div>
             </div>
