@@ -1,78 +1,120 @@
-# Flask Sentiment Analysis Project
+# Flask Sentiment Analysis App
 
-A simple Flask web application for sentiment analysis using TextBlob.
+A beginner-friendly web application to analyze the sentiment of any text using Python, Flask, and TextBlob.
 
-## Setup Instructions
+---
 
-### 1. Create a Virtual Environment
+## 📖 Overview
+This project is a simple, modern web app that lets users paste or type any text (reviews, comments, tweets, etc.) and instantly see its sentiment (Positive, Negative, or Neutral), along with polarity and subjectivity scores. The app is designed for clarity, ease of use, and educational value.
 
-**On Windows (Command Prompt):**
-```bash
-python -m venv venv
-```
+---
 
-**On Windows (PowerShell):**
-```bash
-python -m venv venv
-```
+## ✨ Features
+- Clean, responsive web interface
+- Real-time sentiment analysis
+- Polarity and subjectivity scoring
+- Clear error handling and input validation
+- Beginner-friendly code and structure
+- Mobile-friendly design
 
-**On macOS/Linux:**
-```bash
-python3 -m venv venv
-```
+---
 
-### 2. Activate the Virtual Environment
+## 🛠️ Tech Stack
+- **Python 3**
+- **Flask** (web framework)
+- **TextBlob** (NLP sentiment analysis)
+- **HTML5/CSS3** (modern, responsive UI)
 
-**On Windows (Command Prompt):**
-```bash
-venv\Scripts\activate
-```
+---
 
-**On Windows (PowerShell):**
-```bash
-venv\Scripts\Activate.ps1
-```
-
-**On macOS/Linux:**
-```bash
-source venv/bin/activate
-```
-
-### 3. Install Dependencies
-
-Once the virtual environment is activated, install the required packages:
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Run the Application
-
-Start the Flask development server:
-
-```bash
-python app.py
-```
-
-The application will be available at `http://127.0.0.1:5000/`
-
-## Dependencies
-
-- **Flask** (2.3.0): Web framework for Python
-- **TextBlob** (0.17.1): Natural Language Processing library for sentiment analysis
-
-## Features
-
-- Analyze sentiment of text input
-- Get polarity score (-1 to 1)
-- Get subjectivity score (0 to 1)
-- Simple web interface
-
-## Project Structure
-
+## 📁 Project Structure
 ```
 sentiment-analyser/
-├── app.py              # Main Flask application
-├── requirements.txt    # Project dependencies
-└── README.md          # This file
+├── app.py                # Main Flask application
+├── requirements.txt      # Python dependencies
+├── static/
+│   └── style.css         # CSS styles
+├── templates/
+│   └── index.html        # Main HTML template
+└── README.md             # Project documentation
 ```
+
+---
+
+## 🚀 Installation
+1. **Clone the repository:**
+   ```bash
+   git clone <repo-url>
+   cd sentiment-analyser
+   ```
+2. **Create a virtual environment:**
+   ```bash
+   python -m venv venv
+   # or, for macOS/Linux:
+   python3 -m venv venv
+   ```
+3. **Activate the virtual environment:**
+   - **Windows (CMD):**
+     ```bash
+     venv\Scripts\activate
+     ```
+   - **Windows (PowerShell):**
+     ```bash
+     venv\Scripts\Activate.ps1
+     ```
+   - **macOS/Linux:**
+     ```bash
+     source venv/bin/activate
+     ```
+4. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+---
+
+## ▶️ How to Run
+1. **Start the Flask app:**
+   ```bash
+   python app.py
+   ```
+2. **Open your browser and go to:**
+   [http://127.0.0.1:5000/](http://127.0.0.1:5000/)
+
+---
+
+## 🧠 How Sentiment is Classified
+- **Polarity**: Ranges from -1 (very negative) to +1 (very positive)
+- **Subjectivity**: Ranges from 0 (objective) to 1 (subjective)
+- **Classification Rules:**
+  - **Positive**: Polarity > 0.1
+  - **Negative**: Polarity < -0.1
+  - **Neutral**: Otherwise
+
+---
+
+## 💡 Example Inputs & Outputs
+| Input Text                                      | Sentiment | Polarity | Subjectivity |
+|-------------------------------------------------|-----------|----------|--------------|
+| I love this product! It works perfectly.        | Positive  | 0.625    | 0.6          |
+| This is the worst experience I've ever had.     | Negative  | -1.0     | 1.0          |
+| The car is blue and has four wheels.            | Neutral   | 0.0      | 0.0          |
+
+---
+
+## 🌱 Future Improvements
+- Add support for more languages
+- Visualize sentiment trends over time
+- Export results as CSV or PDF
+- Add user authentication for saving analyses
+- Deploy to a cloud platform (Heroku, Vercel, etc.)
+- Add unit and integration tests
+
+---
+
+## 📬 Contributions
+Pull requests and suggestions are welcome! This project is designed for learning and sharing.
+
+---
+
+## © 2026 Your Name
