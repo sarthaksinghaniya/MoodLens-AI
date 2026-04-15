@@ -454,6 +454,15 @@ textarea::placeholder {
     .polarity-meter-labels {
         font-size: 0.8em;
     }
+    
+    /* Responsive subjectivity bar */
+    .subjectivity-bar-track {
+        height: 10px;
+    }
+    
+    .subjectivity-bar-labels {
+        font-size: 0.8em;
+    }
 }
 
 /* ========== Result Card ========== */
@@ -670,4 +679,64 @@ textarea::placeholder {
 .meter-label.positive {
     color: #4caf50;
     background: #e8f5e9;
+}
+
+/* ========== Subjectivity Progress Bar ========== */
+.subjectivity-bar {
+    margin-top: 16px;
+    width: 100%;
+}
+
+.subjectivity-bar-track {
+    position: relative;
+    width: 100%;
+    height: 12px;
+    background: linear-gradient(to right, 
+        #e3f2fd 0%, 
+        #bbdefb 25%, 
+        #90caf9 50%, 
+        #64b5f6 75%, 
+        #42a5f5 100%
+    );
+    border-radius: 6px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.subjectivity-bar-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background: linear-gradient(to right, 
+        rgba(33, 150, 243, 0.7) 0%, 
+        rgba(33, 150, 243, 0.9) 100%
+    );
+    border-radius: 6px;
+    transition: width 0.6s ease-out;
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+}
+
+.subjectivity-bar-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+.subjectivity-label {
+    padding: 2px 8px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.subjectivity-label.objective {
+    color: #1976d2;
+    background: #e3f2fd;
+}
+
+.subjectivity-label.subjective {
+    color: #0d47a1;
+    background: #bbdefb;
 }

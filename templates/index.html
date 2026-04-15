@@ -72,9 +72,10 @@
                                 </div>
                             </div>
                             
-                            <!-- Script for dynamic polarity meter positioning -->
+                            <!-- Script for dynamic meter positioning -->
                             <script>
                                 document.addEventListener('DOMContentLoaded', function() {
+                                    // Handle polarity meter
                                     const polarityMeter = document.querySelector('.polarity-meter');
                                     if (polarityMeter) {
                                         const polarity = parseFloat(polarityMeter.dataset.polarity);
@@ -86,6 +87,16 @@
                                         if (fill) fill.style.width = position + '%';
                                         if (marker) marker.style.left = position + '%';
                                     }
+                                    
+                                    // Handle subjectivity progress bar
+                                    const subjectivityBar = document.querySelector('.subjectivity-bar');
+                                    if (subjectivityBar) {
+                                        const subjectivity = parseFloat(subjectivityBar.dataset.subjectivity);
+                                        const percentage = subjectivity * 100; // Convert 0 to 1 range to 0 to 100 percentage
+                                        
+                                        const fill = subjectivityBar.querySelector('.subjectivity-bar-fill');
+                                        if (fill) fill.style.width = percentage + '%';
+                                    }
                                 });
                             </script>
                         </div>
@@ -93,6 +104,17 @@
                             <span class="score-label">Subjectivity</span>
                             <span class="score">{{ subjectivity }}</span>
                             <span class="score-hint">0 (Objective) &rarr; 1 (Subjective)</span>
+                            
+                            <!-- Subjectivity Progress Bar -->
+                            <div class="subjectivity-bar" data-subjectivity="{{ subjectivity }}">
+                                <div class="subjectivity-bar-track">
+                                    <div class="subjectivity-bar-fill"></div>
+                                </div>
+                                <div class="subjectivity-bar-labels">
+                                    <span class="subjectivity-label objective">More Objective</span>
+                                    <span class="subjectivity-label subjective">More Subjective</span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
