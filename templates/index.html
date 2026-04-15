@@ -30,6 +30,29 @@
                     minlength="3"
                     required
                 >{{ text }}</textarea>
+                
+                <!-- Example Input Chips -->
+                <div class="example-chips">
+                    <span class="chips-label">Try examples:</span>
+                    <div class="chips-container">
+                        <button type="button" class="chip chip-positive" data-text="I absolutely love this product! It's amazing and works perfectly.">
+                            😊 Positive
+                        </button>
+                        <button type="button" class="chip chip-negative" data-text="This is terrible. I hate it and it doesn't work at all.">
+                            😞 Negative
+                        </button>
+                        <button type="button" class="chip chip-neutral" data-text="The product is a tool that performs functions as described in the manual.">
+                            😐 Neutral
+                        </button>
+                        <button type="button" class="chip chip-mixed" data-text="The quality is good but the price is too high for what you get.">
+                            🤔 Mixed
+                        </button>
+                        <button type="button" class="chip chip-question" data-text="How does this compare to other similar products on the market?">
+                            ❓ Question
+                        </button>
+                    </div>
+                </div>
+                
                 <button type="submit" class="btn" id="submitBtn">🚀 Analyze Sentiment</button>
             </form>
 
@@ -158,5 +181,34 @@
             {% endif %}
         </main>
     </div>
+    
+    <!-- JavaScript for example chips functionality -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get all chip buttons
+            const chips = document.querySelectorAll('.chip');
+            const textInput = document.getElementById('textInput');
+            
+            // Add click event listener to each chip
+            chips.forEach(chip => {
+                chip.addEventListener('click', function() {
+                    // Get the example text from data-text attribute
+                    const exampleText = this.getAttribute('data-text');
+                    
+                    // Fill the textarea with the example text
+                    textInput.value = exampleText;
+                    
+                    // Focus on the textarea for better UX
+                    textInput.focus();
+                    
+                    // Add a subtle animation effect
+                    textInput.style.backgroundColor = '#fff3cd';
+                    setTimeout(() => {
+                        textInput.style.backgroundColor = '';
+                    }, 300);
+                });
+            });
+        });
+    </script>
 </body>
 </html>

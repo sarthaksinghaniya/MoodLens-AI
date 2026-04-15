@@ -178,6 +178,112 @@ textarea::placeholder {
     transform: none;
 }
 
+/* ========== Example Input Chips ========== */
+.example-chips {
+    margin-top: 16px;
+    margin-bottom: 20px;
+}
+
+.chips-label {
+    display: block;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.chips-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    border: 2px solid #e0e0e0;
+    border-radius: 20px;
+    background: white;
+    color: #555;
+    font-size: 0.85em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    text-transform: none;
+    letter-spacing: 0.3px;
+}
+
+.chip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.chip:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Chip-specific styling */
+.chip-positive {
+    border-color: #4caf50;
+    background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+    color: #2e7d32;
+}
+
+.chip-positive:hover {
+    border-color: #45a049;
+    background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+}
+
+.chip-negative {
+    border-color: #f44336;
+    background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+    color: #c62828;
+}
+
+.chip-negative:hover {
+    border-color: #da190b;
+    background: linear-gradient(135deg, #ffcdd2 0%, #ef9a9a 100%);
+}
+
+.chip-neutral {
+    border-color: #b0b7c3;
+    background: linear-gradient(135deg, #f5f6fa 0%, #e3e6ea 100%);
+    color: #6c7a89;
+}
+
+.chip-neutral:hover {
+    border-color: #6c7a89;
+    background: linear-gradient(135deg, #e3e6ea 0%, #d1d5db 100%);
+}
+
+.chip-mixed {
+    border-color: #ff9800;
+    background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+    color: #e65100;
+}
+
+.chip-mixed:hover {
+    border-color: #f57c00;
+    background: linear-gradient(135deg, #ffe0b2 0%, #ffcc80 100%);
+}
+
+.chip-question {
+    border-color: #9c27b0;
+    background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+    color: #6a1b9a;
+}
+
+.chip-question:hover {
+    border-color: #7b1fa2;
+    background: linear-gradient(135deg, #e1bee7 0%, #ce93d8 100%);
+}
+
 /* ========== Empty State ========== */
 .empty-state {
     background: linear-gradient(135deg, #f8f9ff 0%, #f0f3fe 100%);
@@ -442,10 +548,25 @@ textarea::placeholder {
     }
 
     .btn {
-        font-size: 1em;
+        font-size: 0.95em;
         padding: 12px 18px;
         min-height: 44px;
         margin-top: 14px;
+    }
+    
+    /* Responsive example chips */
+    .chips-container {
+        gap: 6px;
+    }
+    
+    .chip {
+        padding: 6px 12px;
+        font-size: 0.8em;
+    }
+    
+    .chips-label {
+        font-size: 0.85em;
+        margin-bottom: 8px;
     }
 }
 
