@@ -134,6 +134,28 @@
                 </div>
             </div>
             {% endif %}
+
+            <!-- Recent Analysis History -->
+            {% if analysis_history %}
+            <div class="history-section">
+                <h3>📊 Recent Analysis History</h3>
+                <div class="history-container">
+                    {% for analysis in analysis_history %}
+                    <div class="history-item">
+                        <div class="history-header">
+                            <span class="history-sentiment">{{ analysis.sentiment }}</span>
+                            <span class="history-time">{{ analysis.timestamp }}</span>
+                        </div>
+                        <div class="history-text">{{ analysis.text[:80] }}{% if analysis.text|length > 80 %}...{% endif %}</div>
+                        <div class="history-scores">
+                            <span class="history-score">Polarity: {{ analysis.polarity }}</span>
+                            <span class="history-score">Subjectivity: {{ analysis.subjectivity }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
         </main>
     </div>
 </body>

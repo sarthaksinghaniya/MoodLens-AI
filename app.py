@@ -1,11 +1,15 @@
 # sentiment-analysis-app
 # A simple Flask web application for sentiment analysis
 
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, session
 from textblob import TextBlob
+from datetime import datetime
 
 # Initialize the Flask application
 app = Flask(__name__)
+
+# Configure secret key for session management
+app.secret_key = 'sentiment-analysis-secret-key-2024'
 
 
 def generate_explanation(polarity, subjectivity):
@@ -86,6 +90,27 @@ def index():
             
             # Generate human-friendly explanation
             explanation = generate_explanation(polarity, subjectivity)
+            
+            # Store analysis in session history
+            if 'analysis_history' not in session:
+                session['analysis_history'] = []
+            
+            # Create new analysis entry
+            new_analysis = {
+                'text': text,
+                'sentiment': sentiment,
+                'polarity': round(polarity, 3),
+                'subjectivity': round(subjectivity, 3),
+                'timestamp': str(datetime.now().strftime('%H:%M'))
+            }
+            
+            # Add to beginning of history and keep only last 5
+            session['analysis_history'].insert(0, new_analysis)
+            session['analysis_history'] = session['analysis_history'][:5]
+            session.modified = True
+    
+    # Get analysis history from session
+    analysis_history = session.get('analysis_history', [])
     
     # Render template with data
     return render_template(
@@ -95,7 +120,8 @@ def index():
         sentiment=sentiment,
         polarity=polarity,
         subjectivity=subjectivity,
-        explanation=explanation
+        explanation=explanation,
+        analysis_history=analysis_history
     )
 
 
