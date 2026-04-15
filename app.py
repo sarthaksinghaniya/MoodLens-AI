@@ -1,7 +1,7 @@
 # sentiment-analysis-app
 # A simple Flask web application for sentiment analysis
 
-from flask import Flask, render_template, request, session
+from flask import Flask, render_template, request, session, jsonify
 from textblob import TextBlob
 from datetime import datetime
 
@@ -123,6 +123,70 @@ def index():
         explanation=explanation,
         analysis_history=analysis_history
     )
+
+
+# API endpoint for sentiment analysis
+@app.route('/api/analyze', methods=['POST'])
+def api_analyze():
+    """
+    API endpoint for sentiment analysis.
+    Accepts JSON POST request with 'text' field and returns analysis results.
+    """
+    try:
+        # Get JSON data from request
+        data = request.get_json()
+        
+        # Validate input
+        if not data:
+            return jsonify({
+                'error': 'No JSON data provided',
+                'message': 'Please send a JSON object with a "text" field'
+            }), 400
+        
+        if 'text' not in data:
+            return jsonify({
+                'error': 'Missing text field',
+                'message': 'Please include a "text" field in your JSON request'
+            }), 400
+        
+        text = data.get('text', '').strip()
+        
+        if not text:
+            return jsonify({
+                'error': 'Empty text field',
+                'message': 'Please provide some text to analyze'
+            }), 400
+        
+        # Perform sentiment analysis
+        blob = TextBlob(text)
+        polarity = blob.sentiment.polarity
+        subjectivity = blob.sentiment.subjectivity
+        
+        # Determine sentiment label
+        if polarity > 0.1:
+            sentiment = 'Positive'
+        elif polarity < -0.1:
+            sentiment = 'Negative'
+        else:
+            sentiment = 'Neutral'
+        
+        # Generate explanation
+        explanation = generate_explanation(polarity, subjectivity)
+        
+        # Return JSON response
+        return jsonify({
+            'text': text,
+            'sentiment': sentiment,
+            'polarity': round(polarity, 3),
+            'subjectivity': round(subjectivity, 3),
+            'explanation': explanation
+        })
+        
+    except Exception as e:
+        return jsonify({
+            'error': 'Internal server error',
+            'message': f'An error occurred during analysis: {str(e)}'
+        }), 500
 
 
 # Main entry point
