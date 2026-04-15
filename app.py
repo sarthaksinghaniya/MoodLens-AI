@@ -8,6 +8,44 @@ from textblob import TextBlob
 app = Flask(__name__)
 
 
+def generate_explanation(polarity, subjectivity):
+    """
+    Generate a human-friendly explanation based on polarity and subjectivity scores.
+    
+    Args:
+        polarity (float): Polarity score from -1 to 1
+        subjectivity (float): Subjectivity score from 0 to 1
+    
+    Returns:
+        str: Human-friendly explanation
+    """
+    # Determine sentiment description
+    if polarity > 0.1:
+        sentiment_desc = "positive"
+    elif polarity < -0.1:
+        sentiment_desc = "negative"
+    else:
+        sentiment_desc = "neutral"
+    
+    # Determine subjectivity description
+    if subjectivity < 0.3:
+        subjectivity_desc = "mostly objective"
+    elif subjectivity < 0.7:
+        subjectivity_desc = "moderately subjective"
+    else:
+        subjectivity_desc = "highly subjective"
+    
+    # Generate explanation
+    explanations = [
+        f"This text has a {sentiment_desc} tone and is {subjectivity_desc}.",
+        f"The text appears {sentiment_desc} and feels {subjectivity_desc}.",
+        f"This content shows {sentiment_desc} sentiment and is {subjectivity_desc}."
+    ]
+    
+    # Use the first explanation for consistency
+    return explanations[0]
+
+
 # Route for the home page - handles both GET and POST requests
 @app.route('/', methods=['GET', 'POST'])
 def index():
@@ -22,6 +60,7 @@ def index():
     sentiment = None
     polarity = None
     subjectivity = None
+    explanation = None
     
     # Handle POST request (form submission)
     if request.method == 'POST':
@@ -44,6 +83,9 @@ def index():
                 sentiment = 'Negative 😞'
             else:
                 sentiment = 'Neutral 😐'
+            
+            # Generate human-friendly explanation
+            explanation = generate_explanation(polarity, subjectivity)
     
     # Render template with data
     return render_template(
@@ -52,7 +94,8 @@ def index():
         error=error,
         sentiment=sentiment,
         polarity=polarity,
-        subjectivity=subjectivity
+        subjectivity=subjectivity,
+        explanation=explanation
     )
 
 

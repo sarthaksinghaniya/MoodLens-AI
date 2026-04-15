@@ -47,6 +47,11 @@
                 <div class="result-card-header">
                     <span class="sentiment-badge sentiment-{{ sentiment_class }}">{{ sentiment }}</span>
                     <span class="sentiment-label-title">Sentiment</span>
+                    {% if explanation %}
+                    <div class="sentiment-explanation">
+                        <span class="explanation-text">{{ explanation }}</span>
+                    </div>
+                    {% endif %}
                 </div>
                 <div class="result-card-body">
                     <div class="result-section analyzed-text">
