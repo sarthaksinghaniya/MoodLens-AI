@@ -69,7 +69,7 @@ def index():
         
         # Validate input - check if text is empty
         if not text:
-            error = 'Please enter some text to analyze.'
+            error = '⚠️ Please enter some text to analyze. Even a short sentence will work!'
         else:
             # Perform sentiment analysis with TextBlob
             blob = TextBlob(text)

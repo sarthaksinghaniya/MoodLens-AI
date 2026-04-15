@@ -25,13 +25,22 @@
                 <textarea 
                     name="text" 
                     id="textInput" 
-                    placeholder="Example: I love this product! It works perfectly." 
+                    placeholder="Share your thoughts, feelings, or opinions... Try typing a review, comment, or message!" 
                     rows="6"
                     minlength="3"
                     required
                 >{{ text }}</textarea>
                 <button type="submit" class="btn" id="submitBtn">🚀 Analyze Sentiment</button>
             </form>
+
+            <!-- Empty-state message (shown when no analysis has been performed yet) -->
+            {% if not sentiment and not error %}
+            <div class="empty-state">
+                <div class="empty-state-icon">📝</div>
+                <h3>Ready to analyze sentiment?</h3>
+                <p>Enter text above to analyze sentiment and discover emotional insights.</p>
+            </div>
+            {% endif %}
 
             <!-- Error message display -->
             {% if error %}
