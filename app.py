@@ -50,6 +50,45 @@ def generate_explanation(polarity, subjectivity):
     return explanations[0]
 
 
+def analyze_sentiment(text, include_emoji=True):
+    """
+    Analyze sentiment of given text and return comprehensive results.
+    
+    Args:
+        text (str): Text to analyze
+        include_emoji (bool): Whether to include emoji in sentiment label
+    
+    Returns:
+        dict: Dictionary containing sentiment analysis results:
+            - sentiment: Sentiment label (with/without emoji)
+            - polarity: Polarity score (-1 to 1)
+            - subjectivity: Subjectivity score (0 to 1)
+            - explanation: Human-friendly explanation
+    """
+    # Perform sentiment analysis with TextBlob
+    blob = TextBlob(text)
+    polarity = blob.sentiment.polarity
+    subjectivity = blob.sentiment.subjectivity
+    
+    # Determine sentiment label based on polarity score
+    if polarity > 0.1:
+        sentiment = 'Positive 😊' if include_emoji else 'Positive'
+    elif polarity < -0.1:
+        sentiment = 'Negative 😞' if include_emoji else 'Negative'
+    else:
+        sentiment = 'Neutral 😐' if include_emoji else 'Neutral'
+    
+    # Generate human-friendly explanation
+    explanation = generate_explanation(polarity, subjectivity)
+    
+    return {
+        'sentiment': sentiment,
+        'polarity': round(polarity, 3),
+        'subjectivity': round(subjectivity, 3),
+        'explanation': explanation
+    }
+
+
 # Route for the home page - handles both GET and POST requests
 @app.route('/', methods=['GET', 'POST'])
 def index():
@@ -75,21 +114,12 @@ def index():
         if not text:
             error = '⚠️ Please enter some text to analyze. Even a short sentence will work!'
         else:
-            # Perform sentiment analysis with TextBlob
-            blob = TextBlob(text)
-            polarity = blob.sentiment.polarity
-            subjectivity = blob.sentiment.subjectivity
-            
-            # Determine sentiment label based on polarity score
-            if polarity > 0.1:
-                sentiment = 'Positive 😊'
-            elif polarity < -0.1:
-                sentiment = 'Negative 😞'
-            else:
-                sentiment = 'Neutral 😐'
-            
-            # Generate human-friendly explanation
-            explanation = generate_explanation(polarity, subjectivity)
+            # Perform sentiment analysis using helper function
+            analysis_result = analyze_sentiment(text, include_emoji=True)
+            sentiment = analysis_result['sentiment']
+            polarity = analysis_result['polarity']
+            subjectivity = analysis_result['subjectivity']
+            explanation = analysis_result['explanation']
             
             # Store analysis in session history
             if 'analysis_history' not in session:
@@ -99,8 +129,8 @@ def index():
             new_analysis = {
                 'text': text,
                 'sentiment': sentiment,
-                'polarity': round(polarity, 3),
-                'subjectivity': round(subjectivity, 3),
+                'polarity': polarity,
+                'subjectivity': subjectivity,
                 'timestamp': str(datetime.now().strftime('%H:%M'))
             }
             
@@ -157,29 +187,16 @@ def api_analyze():
                 'message': 'Please provide some text to analyze'
             }), 400
         
-        # Perform sentiment analysis
-        blob = TextBlob(text)
-        polarity = blob.sentiment.polarity
-        subjectivity = blob.sentiment.subjectivity
-        
-        # Determine sentiment label
-        if polarity > 0.1:
-            sentiment = 'Positive'
-        elif polarity < -0.1:
-            sentiment = 'Negative'
-        else:
-            sentiment = 'Neutral'
-        
-        # Generate explanation
-        explanation = generate_explanation(polarity, subjectivity)
+        # Perform sentiment analysis using helper function
+        analysis_result = analyze_sentiment(text, include_emoji=False)
         
         # Return JSON response
         return jsonify({
             'text': text,
-            'sentiment': sentiment,
-            'polarity': round(polarity, 3),
-            'subjectivity': round(subjectivity, 3),
-            'explanation': explanation
+            'sentiment': analysis_result['sentiment'],
+            'polarity': analysis_result['polarity'],
+            'subjectivity': analysis_result['subjectivity'],
+            'explanation': analysis_result['explanation']
         })
         
     except Exception as e:
