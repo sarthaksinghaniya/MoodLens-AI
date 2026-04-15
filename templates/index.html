@@ -14,15 +14,23 @@
         </header>
 
         <main>
+            <!-- Helper text for beginners -->
+            <div class="instruction">
+                <p>💡 <strong>Tip:</strong> Paste any text (reviews, comments, tweets, etc.) to analyze its sentiment instantly!</p>
+            </div>
+
             <!-- Form for submitting text -->
             <form method="POST" action="/" class="input-section">
+                <label for="textInput" class="form-label">Enter text to analyze:</label>
                 <textarea 
                     name="text" 
                     id="textInput" 
-                    placeholder="Enter your text here..." 
+                    placeholder="Example: I love this product! It works perfectly." 
                     rows="6"
+                    minlength="3"
+                    required
                 >{{ text }}</textarea>
-                <button type="submit" class="btn">Analyze Sentiment</button>
+                <button type="submit" class="btn" id="submitBtn">🚀 Analyze Sentiment</button>
             </form>
 
             <!-- Error message display -->
