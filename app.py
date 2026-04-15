@@ -213,4 +213,9 @@ if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))
     host = '0.0.0.0' if os.environ.get('RENDER') or os.environ.get('RAILWAY_ENVIRONMENT') else '127.0.0.1'
     debug = not (os.environ.get('RENDER') or os.environ.get('RAILWAY_ENVIRONMENT'))
+    
+    # Production configuration
+    # - Debug mode disabled in production
+    # - Session secret key should be set via environment variable
+    # - Host set to 0.0.0.0 for container compatibility
     app.run(debug=debug, host=host, port=port)

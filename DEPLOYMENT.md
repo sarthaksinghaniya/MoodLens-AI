@@ -1,4 +1,4 @@
-# Deployment Guide: Flask Sentiment Analysis App
+# Deployment Guide: Flask Sentiment
 
 This guide explains how to deploy your Flask app to Render or Railway.
 
